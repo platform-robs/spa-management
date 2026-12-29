@@ -1,5 +1,6 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reserva tu cita</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"><script src="tema.js?v=1"></script></head><body>
-<header><h1 data-negocio></h1><a href="#cambio">Cambiar cita</a><a href="#puntos">Mis puntos</a></header>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reserva tu cita</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"><script src="tema.js?v=1"></script><style>.menu{position:relative}.menu summary{list-style:none;cursor:pointer;border:1px solid var(--linea);border-radius:99px;padding:6px 14px;font-weight:700}.menu summary::-webkit-details-marker{display:none}.menu>.card{position:absolute;right:0;z-index:10;width:240px;margin-top:8px;box-shadow:0 12px 30px #0003}</style></head><body>
+<header><h1 data-negocio></h1><details class="menu" id="opciones"><summary>Menú ▾</summary><div class="card">
+<button class="b alt" data-abre="cambio">Cambiar mi cita</button><button class="b alt" data-abre="puntos">Mis puntos</button><button class="b alt" data-abre="pago">Pago por transferencia</button></div></details></header>
 <main>
 <p class="intro">Elige tus servicios y aparta tu horario</p>
 <p><small>Toca “Agregar” en todos los que quieras. Sumamos el tiempo y el precio por ti.</small></p>
@@ -21,13 +22,13 @@
  <button class="b">Reservar cita</button><div id="listo" role="status"></div>
 </form></section></div>
 <div class="rejilla">
- <section class="card" id="cambio"><h2>Cambiar mi cita</h2><form id="fc">
+ <dialog id="cambio"><h2>Cambiar mi cita</h2><form id="fc">
   <label>WhatsApp de la reserva<input name="telefono" type="tel" required></label><label>Correo de la reserva<input name="correo" type="email" required></label>
   <button class="b alt">Buscar mis citas</button></form>
   <div id="cambiar" hidden><label>Cita<select id="cual"></select></label><label>Nueva fecha<input type="date" id="nueva"></label><div class="horas" id="nhoras"></div><button class="b" id="guardar">Cambiar cita</button></div>
-  <p id="cmsg" role="status"></p></section>
- <section class="card" id="puntos"><h2>Mis puntos</h2><p>1 punto por cada $10. Con 100 puntos, $100 de descuento.</p><label>Tu WhatsApp<input id="tel" type="tel"></label><button class="b alt" id="ver">Ver mis puntos</button><p id="pts" role="status"></p></section>
- <section class="card"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><a class="b" id="contacto" target="_blank" rel="noopener">Contactar por WhatsApp</a><p id="copiado" role="status"></p></section>
+  <p id="cmsg" role="status"></p><button type="button" class="b alt" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
+ <dialog id="puntos"><h2>Mis puntos</h2><p>1 punto por cada $10. Con 100 puntos, $100 de descuento.</p><label>Tu WhatsApp<input id="tel" type="tel"></label><button class="b alt" id="ver">Ver mis puntos</button><p id="pts" role="status"></p><button type="button" class="b alt" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
+ <dialog id="pago"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><a class="b" id="contacto" target="_blank" rel="noopener">Contactar por WhatsApp</a><p id="copiado" role="status"></p><button type="button" class="b alt" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
 </div>
 </main>
 <a class="b barra-fija" id="barra" href="#agenda" hidden></a>
@@ -101,6 +102,12 @@ $('#guardar').onclick=async e=>{
  }catch(x){cm.textContent=x.message}
  e.target.disabled=false;
 };
+const menu=$('#opciones');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-abre]');
+ if(b)$('#'+b.dataset.abre).showModal();
+ if(b||!menu.contains(e.target))menu.open=false;
+});
 $('#ver').onclick=async()=>{try{const c=await api('puntos',{telefono:$('#tel').value});$('#pts').textContent=`${c.nombre}: ${c.puntos} puntos, ${c.visitas} visitas.`}catch(e){$('#pts').textContent=e.message}};
 $('#contacto').href=wa(NEGOCIO.whatsapp,`Hola ${NEGOCIO.nombre}, quisiera más información.`);
 $('#copiar').onclick=()=>navigator.clipboard.writeText(NEGOCIO.cuenta).then(()=>$('#copiado').textContent='Cuenta copiada. Titular: '+NEGOCIO.titular,()=>$('#copiado').textContent=NEGOCIO.cuenta+', '+NEGOCIO.titular);
