@@ -13,7 +13,7 @@
  <input id="tmail" type="email" placeholder="Correo"><input id="ttel" type="tel" placeholder="WhatsApp (10 dígitos)">
  <button class="b" data-v="correo">Cobrar y enviar correo</button><button class="b" data-v="whatsapp">Cobrar y enviar WhatsApp</button><button class="b alt" data-v="no">Cobrar sin ticket</button>
  <div id="res"></div><button class="b alt" onclick="cobro.close()">Cerrar</button></dialog>
-</main><script src="app.js?v=1"></script><script>
+</main><script src="app.js?v=2"></script><script>
 let pin,D,cita=null,items=[],op;
 const adm=(a,d)=>api(a,{pin,...d}),aviso=t=>$('#msg').textContent=t;
 const lada=t=>'52'+String(t).replace(/\D/g,'').slice(-10);
@@ -21,8 +21,8 @@ async function cargar(){D=await adm('tablero');pintar()}
 $('#login').onsubmit=async e=>{e.preventDefault();pin=$('#pin').value;try{await cargar();$('#login').hidden=true;$('#panel').hidden=false}catch(x){$('#le').textContent=x.message}};
 function pintar(){
  const dia=$('#dia').value,hoy=D.hoy;
- $('#lista').innerHTML=D.citas.filter(c=>dia?c.fecha===dia:c.fecha>=hoy&&c.estado!=='atendida'&&c.estado!=='cancelada').map(c=>`<div class="card"><span class="estado ${esc(c.estado)}">${esc(c.estado)}</span><h3>${esc(c.fecha)}, ${esc(c.hora)}${c.fin?' a '+esc(c.fin):''}</h3><b>${esc(c.nombre)}</b><br>${esc(c.servicio)}<br><small>${esc(c.nota)}</small>${c.estado==='pendiente'||c.estado==='confirmada'?`
-  <a class="b" target="_blank" data-a="confirmada" data-id="${esc(c.id)}" href="${esc(wa(lada(c.telefono),`Hola ${c.nombre}, confirmamos tu cita de ${c.servicio} el ${c.fecha} a las ${c.hora} en ${NEGOCIO.nombre}. ¡Te esperamos!`))}">Confirmar por WhatsApp</a>
+ $('#lista').innerHTML=D.citas.filter(c=>dia?c.fecha===dia:c.fecha>=hoy&&c.estado!=='atendida'&&c.estado!=='cancelada').map(c=>`<div class="card"><span class="estado ${esc(c.estado)}">${esc(c.estado)}</span><h3>${esc(c.fecha)}, ${esc(c.hora)}${c.fin?' a '+esc(c.fin):''}</h3><b>${esc(c.nombre)}</b><br>${esc(c.servicio)}<br><small>${esc(c.nota)}</small>${['pendiente','confirmada','reprogramada'].includes(c.estado)?`
+  <a class="b" target="_blank" data-a="confirmada" data-id="${esc(c.id)}" href="${esc(wa(lada(c.telefono),`Hola ${c.nombre}, ${c.estado==='reprogramada'?'confirmamos el cambio de':'confirmamos'} tu cita de ${c.servicio} el ${c.fecha} a las ${c.hora} en ${NEGOCIO.nombre}. ¡Te esperamos!`))}">Confirmar por WhatsApp</a>
   <button class="b alt" data-a="correo" data-id="${esc(c.id)}">Recordar por correo</button><button class="b alt" data-a="cobrar" data-id="${esc(c.id)}">Cobrar</button><button class="b alt" data-a="cancelada" data-id="${esc(c.id)}">Cancelar cita</button>`:''}</div>`).join('')||'<p>No hay citas para mostrar.</p>';
  $('#clientes').innerHTML=D.clientes.map(c=>`<div class="card"><b>${esc(c.nombre)}</b><br>${esc(c.telefono)}, ${c.puntos} puntos, ${c.visitas} visitas${c.promos&&D.promo?`<a class="b alt" target="_blank" href="${esc(wa(lada(c.telefono),`Hola ${c.nombre}, ${D.promo}. Para no recibir promos responde BAJA.`))}">Enviar promo</a><button class="b alt" data-a="baja" data-id="${esc(c.id)}">Dar de baja</button>`:''}</div>`).join('')||'<p>Aún no hay clientes.</p>';
  const max=Math.max(1,...D.meses.map(m=>m[1]));
@@ -33,7 +33,10 @@ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>['citas','cliente
 $('#panel').addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const {a,id}=b.dataset;
  if(a==='cobrar')return abrir(D.citas.find(c=>c.id===id));
- if(a==='cancelada'&&b.textContent!=='Confirmar cancelación')return b.textContent='Confirmar cancelación';
+ if(a==='cancelada'&&b.tagName!=='A'){
+  const c=D.citas.find(c=>c.id===id),msg=`Hola ${c.nombre}, tu cita de ${c.servicio} del ${c.fecha} a las ${c.hora} en ${NEGOCIO.nombre} fue cancelada. Escríbenos si quieres agendar otra fecha.`;
+  b.outerHTML=`<a class="b" target="_blank" data-a="cancelada" data-id="${esc(id)}" href="${esc(wa(lada(c.telefono),msg))}">Confirmar cancelación y avisar</a>`;return;
+ }
  try{aviso('Guardando…');
   if(a==='baja')await adm('baja',{id});else if(a==='correo')await adm('recordar',{id});else await adm('estado',{id,estado:a});
   await cargar();aviso('Listo.');
