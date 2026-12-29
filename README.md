@@ -11,6 +11,8 @@ App web adaptable a celular, tablet y computadora, con reservas, recompensas y a
 | `tema.js` | Interruptor de modo oscuro | GitHub |
 | `editor.js` | Sección "Mi negocio" | GitHub |
 | `app.js` | URL, nombre, WhatsApp y cuenta | GitHub |
+| `privacidad.html` | Aviso de privacidad | GitHub |
+| `privacidad.js` | Datos del responsable (edítalos) | GitHub |
 | `Code.gs` | Servidor | Apps Script |
 
 ## Instalación
@@ -22,7 +24,9 @@ App web adaptable a celular, tablet y computadora, con reservas, recompensas y a
 6. En `app.js` pon la URL `/exec`, el nombre, el WhatsApp (52 + 10 dígitos), la cuenta y el titular.
 7. Sube los archivos (menos `Code.gs`) a GitHub y activa Pages para pruebas. Para un negocio real usa Cloudflare Pages o Netlify, revisando sus condiciones.
 
-Si vienes de la primera versión, ejecuta `actualizar` una vez para agregar las columnas nuevas.
+Edita `privacidad.js` con el nombre, domicilio y correo del negocio.
+
+Si ya tenías la app instalada, ejecuta `actualizar` una vez para agregar las columnas nuevas.
 
 ## Manual del cliente
 1. **Reservar:** toca "+ Agregar" en uno o varios servicios o paquetes.
@@ -59,7 +63,7 @@ Entra en `TU-SITIO/admin.html` con el PIN.
 | HORARIOS | día (0=domingo), abre, cierra |
 | BLOQUEOS | fecha (aaaa-mm-dd), motivo |
 | CLIENTES | id, nombre, teléfono, correo, puntos, visitas, promos |
-| CITAS | id, fecha, hora, minutos, cliente, nombre, teléfono, correo, servicio, nota, estado, evento, recordado, hora fin |
+| CITAS | id, fecha, hora, minutos, cliente, nombre, teléfono, correo, servicio, nota, estado, evento, recordado, hora fin, consentimiento |
 | VENTAS | fecha, cliente, concepto, total, método de pago |
 
 No cambies nombres de pestañas ni orden de columnas.
@@ -80,6 +84,7 @@ No cambies nombres de pestañas ni orden de columnas.
 | `tema.js` | v=1 | v=1 |
 | `app.js` | v=2 | v=2 |
 | `editor.js` | no se usa | v=1 |
+| `privacidad.js` | v=1 | no se usa |
 
 - Al cambiar `Code.gs`: Administrar implementaciones > editar > **Nueva versión**. Conserva tu `ID_HOJA`.
 
@@ -96,7 +101,7 @@ No cambies nombres de pestañas ni orden de columnas.
 - WhatsApp no envía solo; la cita queda confirmada al tocar el botón, así que envía el mensaje.
 - Quien conozca un teléfono puede ver primer nombre y puntos. La reserva no verifica la propiedad del número.
 - El correo tiene cuotas diarias. No se emiten facturas.
-- Publica un aviso de privacidad revisado antes de usarlo con clientes.
+- El aviso de privacidad es un borrador: pide que un abogado lo revise antes de usarlo con clientes.
 
 ## Prompt para volver a generar el proyecto
 Crea código nuevo con estas especificaciones; no será idéntico, así que pruébalo. Para una copia exacta, duplica estos archivos y cambia los datos.
@@ -110,7 +115,9 @@ CLIENTE: promociones; servicios por categoría y paquetes como menú con botón 
 
 ADMIN (PIN validado en servidor): opciones Citas, Clientes, Ingresos, Mi negocio y Cobrar sin cita. Citas con campo "Buscar citas por fecha" con explicación y botón para ver las próximas; confirmar por WhatsApp (mensaje distinto si fue reprogramada), Google Calendar, recordatorio por correo manual y diario, cobrar, y cancelar con confirmación y mensaje de WhatsApp. Cobro con efectivo, transferencia o tarjeta, ticket por correo, WhatsApp o ninguno y canje. Clientes, promos y bajas. Ingresos mensuales con servicio más y menos vendido. Mi negocio: editar servicios, paquetes, promos, horarios y días cerrados con validación y aviso de cambios sin guardar.
 
-DATOS: SERVICIOS(categoría, servicio, minutos, precio, personal); PAQUETES(paquete, incluye, minutos, precio, personal); PROMOS(título, detalle); HORARIOS(día, abre, cierra); BLOQUEOS(fecha, motivo); CLIENTES(id, nombre, teléfono, correo, puntos, visitas, promos); CITAS(id, fecha, hora, minutos, cliente, nombre, teléfono, correo, servicio, nota, estado, evento, recordado, hora fin); VENTAS(fecha, cliente, concepto, total, método de pago). Incluye setup y actualizar.
+DATOS: SERVICIOS(categoría, servicio, minutos, precio, personal); PAQUETES(paquete, incluye, minutos, precio, personal); PROMOS(título, detalle); HORARIOS(día, abre, cierra); BLOQUEOS(fecha, motivo); CLIENTES(id, nombre, teléfono, correo, puntos, visitas, promos); CITAS(id, fecha, hora, minutos, cliente, nombre, teléfono, correo, servicio, nota, estado, evento, recordado, hora fin, consentimiento); VENTAS(fecha, cliente, concepto, total, método de pago). Incluye setup y actualizar.
+
+PRIVACIDAD: privacidad.html y privacidad.js con aviso integral y simplificado según la LFPDPPP 2025, casilla obligatoria, autorización aparte para datos de salud, promos opcionales y registro del consentimiento en CITAS.
 
 REGLAS: 1 punto por cada $10; 100 puntos = $100. Precios, disponibilidad y puntos se calculan en el servidor; usa LockService, evita cobros duplicados, valida y escapa datos. Prueba la disponibilidad y di qué no se probó.
 ```
