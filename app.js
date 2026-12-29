@@ -1,5 +1,5 @@
 // EDITA ESTOS DATOS
-const API='https://script.google.com/macros/s/AKfycbzEyctM7lQNqtS4hEk5ovtqsF3eLLmuXJN2pVTIN1P7ShieNveWsYu6-CxheuPwglzb/exec';
+const API='https://script.google.com/macros/s/AKfycbzG8-TfoV0a5laUHnXLX19kyi3C0t-afoXhNiwlzRFNZiOT8ZhNOyt8oRoKz5DZMKN8/exec';
 const NEGOCIO={nombre:'Bella Calma',whatsapp:'524495165882',cuenta:'000000000000000000',titular:'Salvador Robles Velázquez'};
 
 const $=s=>document.querySelector(s);
