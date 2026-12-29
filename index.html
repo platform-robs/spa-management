@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reserva tu cita</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"><script src="tema.js?v=1"></script></head><body>
-<header><h1 data-negocio></h1><a href="#puntos">Mis puntos</a></header>
+<header><h1 data-negocio></h1><a href="#cambio">Cambiar cita</a><a href="#puntos">Mis puntos</a></header>
 <main>
 <p class="intro">Elige tus servicios y aparta tu horario</p>
 <p><small>Toca “Agregar” en todos los que quieras. Sumamos el tiempo y el precio por ti.</small></p>
@@ -21,12 +21,17 @@
  <button class="b">Reservar cita</button><div id="listo" role="status"></div>
 </form></section></div>
 <div class="rejilla">
+ <section class="card" id="cambio"><h2>Cambiar mi cita</h2><form id="fc">
+  <label>WhatsApp de la reserva<input name="telefono" type="tel" required></label><label>Correo de la reserva<input name="correo" type="email" required></label>
+  <button class="b alt">Buscar mis citas</button></form>
+  <div id="cambiar" hidden><label>Cita<select id="cual"></select></label><label>Nueva fecha<input type="date" id="nueva"></label><div class="horas" id="nhoras"></div><button class="b" id="guardar">Cambiar cita</button></div>
+  <p id="cmsg" role="status"></p></section>
  <section class="card" id="puntos"><h2>Mis puntos</h2><p>1 punto por cada $10. Con 100 puntos, $100 de descuento.</p><label>Tu WhatsApp<input id="tel" type="tel"></label><button class="b alt" id="ver">Ver mis puntos</button><p id="pts" role="status"></p></section>
  <section class="card"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><p id="copiado" role="status"></p></section>
 </div>
 </main>
 <a class="b barra-fija" id="barra" href="#agenda" hidden></a>
-<script src="app.js?v=1"></script><script>
+<script src="app.js?v=2"></script><script>
 const f=$('#f'),info={},sel=new Set();let hora='';
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 f.fecha.min=iso(new Date());f.fecha.max=iso(new Date(Date.now()+365*864e5));
@@ -73,6 +78,29 @@ api('catalogo').then(c=>{
  resumen();
 }).catch(e=>$('#menu').textContent=e.message);
 resumen();
+let quien,mias=[],nh='';
+const cm=$('#cmsg');
+$('#nueva').min=f.fecha.min;$('#nueva').max=f.fecha.max;
+$('#fc').onsubmit=async e=>{e.preventDefault();quien=datos(e.target);cm.textContent='Buscando…';$('#cambiar').hidden=true;
+ try{mias=(await api('miscitas',quien)).citas;cm.textContent=mias.length?'':'No encontramos citas próximas con esos datos.';
+  $('#cual').innerHTML=mias.map((c,i)=>`<option value="${i}">${esc(c.fecha)} ${esc(c.hora)}, ${esc(c.servicio)}</option>`).join('');
+  $('#cambiar').hidden=!mias.length;$('#nueva').value='';$('#nhoras').textContent='';nh=''}catch(x){cm.textContent=x.message}};
+$('#cual').onchange=$('#nueva').onchange=async()=>{
+ nh='';const c=mias[$('#cual').value],fecha=$('#nueva').value,el=$('#nhoras');if(!fecha)return el.textContent='';
+ el.textContent='Buscando horarios…';
+ try{const {libres}=await api('horascambio',{...quien,id:c.id,fecha});if(fecha!==$('#nueva').value||c!==mias[$('#cual').value])return;
+  el.innerHTML=libres.map(h=>`<button type="button">${h}</button>`).join('')||'Sin espacio ese día. Prueba otra fecha.'}catch(x){el.textContent=x.message}
+};
+$('#nhoras').onclick=e=>{if(e.target.tagName!=='BUTTON')return;nh=e.target.textContent;[...$('#nhoras').children].forEach(b=>b.classList.toggle('on',b===e.target))};
+$('#guardar').onclick=async e=>{
+ if(!nh)return cm.textContent='Elige la nueva fecha y hora.';
+ const c=mias[$('#cual').value],fecha=$('#nueva').value,hora=nh;e.target.disabled=true;
+ try{await api('reprogramar',{...quien,id:c.id,fecha,hora});
+  const msg=`Hola ${NEGOCIO.nombre}, cambié mi cita de ${c.servicio}: antes ${c.fecha} a las ${c.hora}, ahora ${fecha} a las ${hora}. ¿Me confirman?`;
+  $('#cambiar').hidden=true;cm.innerHTML=`Cambio solicitado. Envíalo para que lo confirmen.<a class="b" target="_blank" href="${esc(wa(NEGOCIO.whatsapp,msg))}">Enviar por WhatsApp</a>`;
+ }catch(x){cm.textContent=x.message}
+ e.target.disabled=false;
+};
 $('#ver').onclick=async()=>{try{const c=await api('puntos',{telefono:$('#tel').value});$('#pts').textContent=`${c.nombre}: ${c.puntos} puntos, ${c.visitas} visitas.`}catch(e){$('#pts').textContent=e.message}};
 $('#copiar').onclick=()=>navigator.clipboard.writeText(NEGOCIO.cuenta).then(()=>$('#copiado').textContent='Cuenta copiada. Titular: '+NEGOCIO.titular,()=>$('#copiado').textContent=NEGOCIO.cuenta+', '+NEGOCIO.titular);
 </script></body></html>
