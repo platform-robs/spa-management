@@ -1,11 +1,11 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrador</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"><script src="tema.js?v=1"></script></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrador</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=3"><script src="tema.js?v=1"></script></head><body>
 <header><h1 data-negocio></h1></header><main>
 <form class="card" id="login"><input id="pin" type="password" placeholder="PIN"><button class="b">Entrar</button><p id="le"></p></form>
 <div id="panel" hidden>
- <div class="tabs"><button class="b" data-t="citas">Citas</button><button class="b alt" data-t="clientes">Clientes</button><button class="b alt" data-t="ingresos">Ingresos</button></div>
+ <div class="tabs"><button class="b" data-t="citas">Citas</button><button class="b alt" data-t="clientes">Clientes</button><button class="b alt" data-t="ingresos">Ingresos</button><button class="b alt" data-t="negocio">Mi negocio</button></div>
  <p id="msg" role="status"></p>
  <section id="citas"><input type="date" id="dia" aria-label="Filtrar por día"><button class="b alt" id="libre">Cobrar sin cita</button><div id="lista"></div></section>
- <section id="clientes" hidden></section><section id="ingresos" hidden></section>
+ <section id="clientes" hidden></section><section id="ingresos" hidden></section><section id="negocio" hidden></section>
 </div>
 <dialog id="cobro"><h2>Cobrar</h2><p id="quien"></p><select id="concepto"></select><button class="b alt" id="add">Agregar</button><div id="ticket"></div>
  <label><input type="checkbox" id="canje"> Canjear 100 puntos ($100)</label>
@@ -29,7 +29,7 @@ function pintar(){
  $('#ingresos').innerHTML=D.meses.map(m=>`<div class="card"><b>${esc(m[0])}</b>: $${+m[1]}<br><small>Más vendido: ${esc(m[2])}. Menos vendido: ${esc(m[3])}</small><div class="barra" style="width:${m[1]/max*100}%"></div></div>`).join('')||'<p>Aún no hay ventas.</p>';
 }
 $('#dia').onchange=pintar;
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>['citas','clientes','ingresos'].forEach(t=>{$('#'+t).hidden=t!==b.dataset.t;$(`[data-t=${t}]`).classList.toggle('alt',t!==b.dataset.t)}));
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>['citas','clientes','ingresos','negocio'].forEach(t=>{$('#'+t).hidden=t!==b.dataset.t;$(`[data-t=${t}]`).classList.toggle('alt',t!==b.dataset.t)}));
 $('#panel').addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const {a,id}=b.dataset;
  if(a==='cobrar')return abrir(D.citas.find(c=>c.id===id));
@@ -60,4 +60,4 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{
   cargar();
  }catch(x){out.textContent=x.message;all.forEach(x=>x.disabled=false)}
 });
-</script></body></html>
+</script><script src="editor.js?v=1"></script></body></html>
