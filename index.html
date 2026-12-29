@@ -27,7 +27,7 @@
   <div id="cambiar" hidden><label>Cita<select id="cual"></select></label><label>Nueva fecha<input type="date" id="nueva"></label><div class="horas" id="nhoras"></div><button class="b" id="guardar">Cambiar cita</button></div>
   <p id="cmsg" role="status"></p></section>
  <section class="card" id="puntos"><h2>Mis puntos</h2><p>1 punto por cada $10. Con 100 puntos, $100 de descuento.</p><label>Tu WhatsApp<input id="tel" type="tel"></label><button class="b alt" id="ver">Ver mis puntos</button><p id="pts" role="status"></p></section>
- <section class="card"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><p id="copiado" role="status"></p></section>
+ <section class="card"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><a class="b" id="contacto" target="_blank" rel="noopener">Contactar por WhatsApp</a><p id="copiado" role="status"></p></section>
 </div>
 </main>
 <a class="b barra-fija" id="barra" href="#agenda" hidden></a>
@@ -102,5 +102,6 @@ $('#guardar').onclick=async e=>{
  e.target.disabled=false;
 };
 $('#ver').onclick=async()=>{try{const c=await api('puntos',{telefono:$('#tel').value});$('#pts').textContent=`${c.nombre}: ${c.puntos} puntos, ${c.visitas} visitas.`}catch(e){$('#pts').textContent=e.message}};
+$('#contacto').href=wa(NEGOCIO.whatsapp,`Hola ${NEGOCIO.nombre}, quisiera más información.`);
 $('#copiar').onclick=()=>navigator.clipboard.writeText(NEGOCIO.cuenta).then(()=>$('#copiado').textContent='Cuenta copiada. Titular: '+NEGOCIO.titular,()=>$('#copiado').textContent=NEGOCIO.cuenta+', '+NEGOCIO.titular);
 </script></body></html>
