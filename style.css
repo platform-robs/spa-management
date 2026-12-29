@@ -39,3 +39,4 @@ dialog::backdrop{background:#000a}
 @media(min-width:900px){.dos{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:start}#agenda{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}.barra-fija{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 [hidden]{display:none!important}
+.tabs{flex-wrap:wrap}.tabs .b{flex:1 1 110px;width:auto}
