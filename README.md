@@ -1,2 +1,46 @@
-# spa-management
-Spa Management (spa, uñas y estética)  App web para celular: menú de servicios, paquetes, promociones, citas, recompensas y administración. Archivos: index.html (clientes), admin.html (negocio), style.css, app.js (datos del negocio) y Code.gs (Apps Script).
+# Spa Management (spa, uñas y estética)
+
+App web para celular: menú de servicios, paquetes, promociones, citas, recompensas y administración. Archivos: `index.html` (clientes), `admin.html` (negocio), `style.css`, `app.js` (datos del negocio) y `Code.gs` (Apps Script).
+
+## Instalación
+1. Crea una hoja de Google y copia su ID (entre `/d/` y `/edit`).
+2. En script.google.com crea un proyecto, pega `Code.gs` y pon el ID en `ID_HOJA`. Ajusta `CAPACIDAD` (citas simultáneas).
+3. Configuración del proyecto: zona horaria del negocio y propiedad `PIN` con una clave larga.
+4. Ejecuta `setup` una vez y autoriza hoja, correo y calendario. Crea las pestañas y el recordatorio diario.
+5. Implementar > Nueva implementación > Aplicación web. Ejecutar como: yo. Acceso: cualquier persona.
+6. En `app.js` pon la URL `/exec`, nombre, WhatsApp (52 + 10 dígitos), cuenta y titular.
+7. Sube los archivos (menos `Code.gs`) a GitHub y activa Pages para pruebas. Para operar un negocio real, publica en Cloudflare Pages o Netlify.
+
+## Hoja de cálculo
+- SERVICIOS y PAQUETES: nombres sin repetir, duración en minutos y precio.
+- HORARIOS: 0 domingo a 6 sábado, formato `10:00`. Vacío significa cerrado.
+- BLOQUEOS: días sin atención, `aaaa-mm-dd`.
+- PROMOS: se muestran todas; la primera es el mensaje para clientes.
+- CLIENTES, CITAS y VENTAS: las llena la app. No cambies el orden de columnas.
+
+## Uso
+**Cliente:** elige servicio, fecha y hora, llena sus datos, reserva y envía el WhatsApp. Puede ver sus puntos con su teléfono.
+
+**Negocio (`admin.html`):**
+- Citas: confirmar por WhatsApp (agrega al cliente al evento de Google Calendar), recordar por correo, cobrar o cancelar.
+- Cobro: servicios, método de pago, canje y ticket por correo, WhatsApp o ninguno.
+- Clientes: enviar promo o dar de baja cuando lo pidan.
+- Ingresos: últimos 12 meses con ventas.
+
+## Reglas y límites
+- 1 punto por cada $10; 100 puntos = $100 de descuento (`META`, `PREMIO` y textos de los HTML).
+- WhatsApp abre el mensaje; hay que pulsar enviar. La cita queda como confirmada al tocar el botón.
+- Los recordatorios automáticos salen a las citas confirmadas del día siguiente.
+- Se supone una sola agenda: no asigna especialista ni controla sesiones de un paquete.
+- Cualquiera que conozca un teléfono puede ver el primer nombre y puntos. La reserva no verifica que el teléfono sea de quien escribe.
+- Antes de usar con clientes, publica un aviso de privacidad.
+- Al cambiar `.js` o `.css` sube su `?v=`. Al cambiar `Code.gs` publica una nueva versión.
+
+## Prompt para volver a generar el proyecto
+```text
+Actúa como desarrollador senior y diseñador UX/UI. Crea "spa management" para un spa, uñas y estética en [PAÍS], en español, pensado primero para celular, con HTML, CSS y JavaScript en GitHub, Google Sheets y Apps Script independiente. Entrega index.html, admin.html, style.css, app.js, Code.gs y README.md.
+Estilo limpio y elegante: ciruela #43254a, rosa #b84d72, salvia #cfe0d6, fondo #f6f3f8, títulos Cormorant Garamond, portada en forma de arco, modo oscuro según el sistema.
+Cliente: servicios como menú con duración y precio, paquetes, promociones, citas hasta un año según horarios y bloqueos editables en la hoja, sin empalmes (capacidad configurable), registro con consentimiento opcional de promos, mensaje de WhatsApp prellenado con servicio y detalles, puntos y copia de cuenta.
+Admin con PIN validado en servidor: tablero de citas, confirmación por WhatsApp, Google Calendar, recordatorio por correo manual y diario automático, cancelación, cobro (efectivo, transferencia, tarjeta), ticket por correo, WhatsApp o ninguno, canje, clientes, promos, bajas e ingresos mensuales con servicio más y menos vendido.
+Reglas: 1 punto por cada $10; 100 puntos = $100. Precios, disponibilidad y puntos se calculan en el servidor; usa LockService, evita duplicados y escapa datos.
+```
