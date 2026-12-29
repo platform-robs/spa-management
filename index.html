@@ -1,0 +1,51 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reserva tu cita</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=1"></head><body>
+<header class="hero"><h1 data-negocio></h1><p>Spa, uñas y estética</p><a class="b" href="#agenda">Agendar cita</a></header>
+<main>
+<section id="promos"></section>
+<section><h2>Servicios</h2><div id="menu">Cargando…</div></section>
+<section><h2>Paquetes</h2><div id="paquetes"></div></section>
+<section id="agenda"><h2>Agenda tu cita</h2><form class="card" id="f">
+ <select name="servicio" required></select>
+ <input name="fecha" type="date" required><div class="horas" id="horas"></div>
+ <input name="nombre" placeholder="Nombre completo" required><input name="telefono" type="tel" pattern="[0-9]{10}" placeholder="WhatsApp (10 dígitos)" required>
+ <input name="correo" type="email" placeholder="Correo" required><input name="nota" placeholder="Detalles: diseño, color, alergias…">
+ <p><small>Usamos tus datos para tu cita, tickets, recordatorios y puntos.</small></p>
+ <label><input type="checkbox" name="promos"> Quiero recibir promociones</label>
+ <button class="b">Reservar</button><div id="listo" role="status"></div>
+</form></section>
+<section><h2>Mis recompensas</h2><div class="card"><p>1 punto por cada $10. Con 100 puntos, $100 de descuento.</p><input id="tel" type="tel" placeholder="Tu WhatsApp"><button class="b alt" id="ver">Ver mis puntos</button><p id="pts" role="status"></p></div></section>
+<section><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar cuenta</button><p id="copiado" role="status"></p></section>
+</main><script src="app.js?v=1"></script><script>
+const f=$('#f');let hora='';
+const hoy=new Date(),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+f.fecha.min=iso(hoy);f.fecha.max=iso(new Date(+hoy+365*864e5));
+const fila=s=>`<button class="item" data-s="${esc(s[1])}"><span>${esc(s[1])} <small>${+s[2]} min</small></span><i></i><b>$${+s[3]}</b></button>`;
+api('catalogo').then(c=>{
+ const cats=[...new Set(c.servicios.map(s=>s[0]))];
+ $('#menu').innerHTML=cats.map(k=>`<div class="card"><h3>${esc(k)}</h3>${c.servicios.filter(s=>s[0]===k).map(fila).join('')}</div>`).join('');
+ $('#paquetes').innerHTML=c.paquetes.map(p=>`<div class="card">${fila(['',p[0],p[2],p[3]])}<small>${esc(p[1])}</small></div>`).join('');
+ $('#promos').innerHTML=c.promos.map(p=>`<div class="card"><h3>${esc(p[0])}</h3>${esc(p[1])}</div>`).join('');
+ f.servicio.innerHTML='<option value="">Elige un servicio o paquete</option>'+[...c.servicios.map(s=>s[1]),...c.paquetes.map(p=>p[0])].map(n=>`<option>${esc(n)}</option>`).join('');
+}).catch(e=>$('#menu').textContent=e.message);
+document.onclick=e=>{const b=e.target.closest('[data-s]');if(b){f.servicio.value=b.dataset.s;horas();$('#agenda').scrollIntoView()}};
+async function horas(){
+ hora='';const s=f.servicio.value,d=f.fecha.value,el=$('#horas');if(!s||!d)return el.textContent='';
+ el.textContent='Buscando…';
+ try{const {libres}=await api('horas',{servicio:s,fecha:d});if(s!==f.servicio.value||d!==f.fecha.value)return;
+  el.innerHTML=libres.map(h=>`<button type="button">${h}</button>`).join('')||'Sin horarios ese día. Elige otra fecha.'}catch(x){el.textContent=x.message}
+}
+f.servicio.onchange=f.fecha.onchange=horas;
+$('#horas').onclick=e=>{if(e.target.tagName!=='BUTTON')return;hora=e.target.textContent;[...$('#horas').children].forEach(b=>b.classList.toggle('on',b===e.target))};
+f.onsubmit=async e=>{
+ e.preventDefault();const d=datos(f),out=$('#listo'),b=e.submitter;
+ if(!hora)return out.textContent='Elige un horario.';
+ b.disabled=true;out.textContent='Reservando…';
+ try{await api('reservar',{...d,hora});
+  const msg=`Hola ${NEGOCIO.nombre}, soy ${d.nombre}. Solicité ${d.servicio} el ${d.fecha} a las ${hora}.${d.nota?' Detalles: '+d.nota:''} ¿Me confirman?`;
+  out.innerHTML=`<p>Cita solicitada. Envía el mensaje para que te la confirmen.</p><a class="b" target="_blank" href="${esc(wa(NEGOCIO.whatsapp,msg))}">Enviar por WhatsApp</a>`;f.reset();$('#horas').textContent='';hora='';
+ }catch(x){out.textContent=x.message;horas()}
+ b.disabled=false;
+};
+$('#ver').onclick=async()=>{try{const c=await api('puntos',{telefono:$('#tel').value});$('#pts').textContent=`${c.nombre}: ${c.puntos} puntos, ${c.visitas} visitas.`}catch(e){$('#pts').textContent=e.message}};
+$('#copiar').onclick=()=>navigator.clipboard.writeText(NEGOCIO.cuenta).then(()=>$('#copiado').textContent='Cuenta copiada. Titular: '+NEGOCIO.titular,()=>$('#copiado').textContent=NEGOCIO.cuenta+', '+NEGOCIO.titular);
+</script></body></html>
