@@ -13,7 +13,7 @@
  <input id="tmail" type="email" placeholder="Correo"><input id="ttel" type="tel" placeholder="WhatsApp (10 dígitos)">
  <button class="b" data-v="correo">Cobrar y enviar correo</button><button class="b" data-v="whatsapp">Cobrar y enviar WhatsApp</button><button class="b alt" data-v="no">Cobrar sin ticket</button>
  <div id="res"></div><button class="b alt" onclick="cobro.close()">Cerrar</button></dialog>
-</main><script src="app.js?v=2"></script><script>
+</main><script src="app.js?v=4"></script><script>
 let pin,D,cita=null,items=[],op;
 const adm=(a,d)=>api(a,{pin,...d}),aviso=t=>$('#msg').textContent=t;
 const lada=t=>'52'+String(t).replace(/\D/g,'').slice(-10);
