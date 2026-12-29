@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrador</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=1"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrador</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"><script src="tema.js?v=1"></script></head><body>
 <header><h1 data-negocio></h1></header><main>
 <form class="card" id="login"><input id="pin" type="password" placeholder="PIN"><button class="b">Entrar</button><p id="le"></p></form>
 <div id="panel" hidden>
@@ -21,7 +21,7 @@ async function cargar(){D=await adm('tablero');pintar()}
 $('#login').onsubmit=async e=>{e.preventDefault();pin=$('#pin').value;try{await cargar();$('#login').hidden=true;$('#panel').hidden=false}catch(x){$('#le').textContent=x.message}};
 function pintar(){
  const dia=$('#dia').value,hoy=D.hoy;
- $('#lista').innerHTML=D.citas.filter(c=>dia?c.fecha===dia:c.fecha>=hoy&&c.estado!=='atendida'&&c.estado!=='cancelada').map(c=>`<div class="card"><span class="estado ${esc(c.estado)}">${esc(c.estado)}</span><h3>${esc(c.fecha)}, ${esc(c.hora)}</h3><b>${esc(c.nombre)}</b><br>${esc(c.servicio)}<br><small>${esc(c.nota)}</small>${c.estado==='pendiente'||c.estado==='confirmada'?`
+ $('#lista').innerHTML=D.citas.filter(c=>dia?c.fecha===dia:c.fecha>=hoy&&c.estado!=='atendida'&&c.estado!=='cancelada').map(c=>`<div class="card"><span class="estado ${esc(c.estado)}">${esc(c.estado)}</span><h3>${esc(c.fecha)}, ${esc(c.hora)}${c.fin?' a '+esc(c.fin):''}</h3><b>${esc(c.nombre)}</b><br>${esc(c.servicio)}<br><small>${esc(c.nota)}</small>${c.estado==='pendiente'||c.estado==='confirmada'?`
   <a class="b" target="_blank" data-a="confirmada" data-id="${esc(c.id)}" href="${esc(wa(lada(c.telefono),`Hola ${c.nombre}, confirmamos tu cita de ${c.servicio} el ${c.fecha} a las ${c.hora} en ${NEGOCIO.nombre}. ¡Te esperamos!`))}">Confirmar por WhatsApp</a>
   <button class="b alt" data-a="correo" data-id="${esc(c.id)}">Recordar por correo</button><button class="b alt" data-a="cobrar" data-id="${esc(c.id)}">Cobrar</button><button class="b alt" data-a="cancelada" data-id="${esc(c.id)}">Cancelar cita</button>`:''}</div>`).join('')||'<p>No hay citas para mostrar.</p>';
  $('#clientes').innerHTML=D.clientes.map(c=>`<div class="card"><b>${esc(c.nombre)}</b><br>${esc(c.telefono)}, ${c.puntos} puntos, ${c.visitas} visitas${c.promos&&D.promo?`<a class="b alt" target="_blank" href="${esc(wa(lada(c.telefono),`Hola ${c.nombre}, ${D.promo}. Para no recibir promos responde BAJA.`))}">Enviar promo</a><button class="b alt" data-a="baja" data-id="${esc(c.id)}">Dar de baja</button>`:''}</div>`).join('')||'<p>Aún no hay clientes.</p>';
@@ -42,7 +42,7 @@ $('#panel').addEventListener('click',async e=>{
 const todo=()=>[...D.servicios.map(s=>[s[1],+s[3]]),...D.paquetes.map(p=>[p[0],+p[3]])];
 function ticket(){$('#ticket').innerHTML=items.map((x,i)=>`<p>${esc(x[0])}, $${x[1]} <button type="button" onclick="items.splice(${i},1);ticket()">Quitar</button></p>`).join('')+`<h2>$${Math.max(0,items.reduce((s,x)=>s+x[1],0)-($('#canje').checked?100:0))}</h2>`}
 function abrir(c){
- cita=c||null;op=crypto.randomUUID();items=todo().filter(x=>c&&x[0]===c.servicio);
+ cita=c||null;op=crypto.randomUUID();items=todo().filter(x=>c&&String(c.servicio).split(' + ').includes(x[0]));
  $('#quien').textContent=c?c.nombre:'Venta de mostrador';$('#tmail').value=c?.correo||'';$('#ttel').value=c?.telefono||'';
  $('#concepto').innerHTML=todo().map((x,i)=>`<option value="${i}">${esc(x[0])} $${x[1]}</option>`).join('');
  $('#canje').checked=false;$('#canje').disabled=!c;$('#pago').value='';$('#res').textContent='';
