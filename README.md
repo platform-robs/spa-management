@@ -1,57 +1,116 @@
-# Spa Management (spa, uñas y estética)
+# Spa Management: spa, uñas y estética
 
-App web para celular: menú de servicios, paquetes, promociones, citas, recompensas y administración. Archivos: `index.html` (clientes), `admin.html` (negocio), `style.css`, `tema.js` (modo oscuro), `editor.js` (pestaña Mi negocio), `app.js` (datos del negocio) y `Code.gs` (Apps Script).
+App web adaptable a celular, tablet y computadora, con reservas, recompensas y administración. Usa HTML, CSS, JavaScript, Google Sheets, Google Calendar y Apps Script.
+
+## Archivos
+| Archivo | Función | Destino |
+|---|---|---|
+| `index.html` | Página del cliente | GitHub |
+| `admin.html` | Panel del negocio (PIN) | GitHub |
+| `style.css` | Diseño, modo claro y oscuro | GitHub |
+| `tema.js` | Interruptor de modo oscuro | GitHub |
+| `editor.js` | Sección "Mi negocio" | GitHub |
+| `app.js` | URL, nombre, WhatsApp y cuenta | GitHub |
+| `Code.gs` | Servidor | Apps Script |
 
 ## Instalación
 1. Crea una hoja de Google y copia su ID (entre `/d/` y `/edit`).
 2. En script.google.com crea un proyecto, pega `Code.gs` y pon el ID en `ID_HOJA`. Ajusta `CAPACIDAD` (citas simultáneas).
-3. Configuración del proyecto: zona horaria del negocio y propiedad `PIN` con una clave larga.
-4. Ejecuta `setup` una vez y autoriza hoja, correo y calendario. Crea las pestañas y el recordatorio diario.
+3. En Configuración del proyecto elige la zona horaria y crea la propiedad `PIN` con una clave larga.
+4. Ejecuta `setup` y autoriza hoja, correo, calendario y activadores.
 5. Implementar > Nueva implementación > Aplicación web. Ejecutar como: yo. Acceso: cualquier persona.
-6. En `app.js` pon la URL `/exec`, nombre, WhatsApp (52 + 10 dígitos), cuenta y titular.
-7. Sube los archivos (menos `Code.gs`) a GitHub y activa Pages para pruebas. Para operar un negocio real, publica en Cloudflare Pages o Netlify.
+6. En `app.js` pon la URL `/exec`, el nombre, el WhatsApp (52 + 10 dígitos), la cuenta y el titular.
+7. Sube los archivos (menos `Code.gs`) a GitHub y activa Pages para pruebas. Para un negocio real usa Cloudflare Pages o Netlify, revisando sus condiciones.
+
+Si vienes de la primera versión, ejecuta `actualizar` una vez para agregar las columnas nuevas.
+
+## Manual del cliente
+1. **Reservar:** toca "+ Agregar" en uno o varios servicios o paquetes.
+2. Elige fecha y hora, llena tus datos y toca "Reservar cita".
+3. Envía el WhatsApp para que te confirmen.
+4. **Menú ▾:**
+   - **Cambiar mi cita:** usa el teléfono y correo de la reserva, y elige un horario libre.
+   - **Mis puntos:** consulta con tu teléfono.
+   - **Pago por transferencia:** copia la cuenta y verifica el titular.
+   - **Contactar por WhatsApp:** también está al final de la página.
+
+## Manual del negocio
+Entra en `TU-SITIO/admin.html` con el PIN.
+
+| Opción | Qué puedes hacer |
+|---|---|
+| Citas | Buscar por fecha o ver las próximas; confirmar, recordar, cobrar y cancelar |
+| Clientes | Ver puntos y visitas, enviar promoción o dar de baja |
+| Ingresos | Total por mes, servicio más y menos vendido |
+| Mi negocio | Editar servicios, paquetes, promociones, horarios y días cerrados |
+| Cobrar sin cita | Vender en mostrador |
+
+- **Cobro:** agrega servicios, elige efectivo, transferencia o tarjeta, y envía ticket por correo, WhatsApp o ninguno.
+- **Cancelar:** toca "Cancelar cita" y después "Confirmar cancelación y avisar".
+- **Cambios:** llegan como `reprogramada`; confírmalos por WhatsApp.
+- **Mi negocio:** guarda cada sección. El punto (•) indica cambios pendientes.
 
 ## Hoja de cálculo
-- Si ya tenías la versión anterior, ejecuta `actualizar` una vez.
-- Columna `personal` en SERVICIOS y PAQUETES: `SI` muestra "reserva personal".
-- Varios servicios en una cita suman sus minutos; CITAS guarda el total y la hora fin.
-- SERVICIOS y PAQUETES: nombres sin repetir, duración en minutos y precio.
-- HORARIOS: 0 domingo a 6 sábado, formato `10:00`. Vacío significa cerrado.
-- BLOQUEOS: días sin atención, `aaaa-mm-dd`.
-- PROMOS: se muestran todas; la primera es el mensaje para clientes.
-- CLIENTES, CITAS y VENTAS: las llena la app. No cambies el orden de columnas.
+| Pestaña | Columnas, en orden |
+|---|---|
+| SERVICIOS | categoría, servicio, minutos, precio, personal |
+| PAQUETES | paquete, incluye, minutos, precio, personal |
+| PROMOS | título, detalle |
+| HORARIOS | día (0=domingo), abre, cierra |
+| BLOQUEOS | fecha (aaaa-mm-dd), motivo |
+| CLIENTES | id, nombre, teléfono, correo, puntos, visitas, promos |
+| CITAS | id, fecha, hora, minutos, cliente, nombre, teléfono, correo, servicio, nota, estado, evento, recordado, hora fin |
+| VENTAS | fecha, cliente, concepto, total, método de pago |
 
-## Uso
-**Cliente:** elige servicio, fecha y hora, llena sus datos, reserva y envía el WhatsApp. Puede ver sus puntos con su teléfono.
+No cambies nombres de pestañas ni orden de columnas.
 
-**Negocio (`admin.html`):**
-- Citas: confirmar por WhatsApp (agrega al cliente al evento de Google Calendar), recordar por correo, cobrar o cancelar.
-- Cobro: servicios, método de pago, canje y ticket por correo, WhatsApp o ninguno.
-- Clientes: enviar promo o dar de baja cuando lo pidan.
-- Ingresos: últimos 12 meses con ventas.
+## Reglas
+- Los minutos de todos los servicios se suman y bloquean la agenda.
+- `personal = SI` muestra el aviso de reserva personal.
+- 1 punto por cada $10; 100 puntos = $100 (`META` y `PREMIO` en `Code.gs`, y textos de los HTML).
+- Los recordatorios automáticos se envían a citas confirmadas del día siguiente.
+- Cerrar un día o cambiar horarios no cancela citas existentes.
 
-**Mi negocio:** edita servicios, paquetes, promociones, horarios y días cerrados desde el panel. Guarda cada sección. No cambia ni cancela citas ya reservadas.
+## Actualizaciones
+- Al cambiar un `.js` o `.css`, sube su número `?v=` en los HTML que lo usan.
 
-**Cancelar y cambiar:** al cancelar, el panel abre el aviso por WhatsApp. El cliente puede cambiar una cita próxima con su teléfono y correo, si hay espacio; queda como `reprogramada` hasta confirmarla.
+| Referencia | index | admin |
+|---|---|---|
+| `style.css` | v=2 | v=3 |
+| `tema.js` | v=1 | v=1 |
+| `app.js` | v=2 | v=2 |
+| `editor.js` | no se usa | v=1 |
 
-**Si el teléfono responde distinto que la PC:** sube el número `app.js?v=` en `index.html` y `admin.html`.
+- Al cambiar `Code.gs`: Administrar implementaciones > editar > **Nueva versión**. Conserva tu `ID_HOJA`.
 
-## Reglas y límites
-- 1 punto por cada $10; 100 puntos = $100 de descuento (`META`, `PREMIO` y textos de los HTML).
-- WhatsApp abre el mensaje; hay que pulsar enviar. La cita queda como confirmada al tocar el botón.
-- Los recordatorios automáticos salen a las citas confirmadas del día siguiente.
-- Se supone una sola agenda: no asigna especialista ni controla sesiones de un paquete.
-- Cualquiera que conozca un teléfono puede ver el primer nombre y puntos. La reserva no verifica que el teléfono sea de quien escribe.
-- Antes de usar con clientes, publica un aviso de privacidad.
-- Al cambiar `.js` o `.css` sube su `?v=`. Al cambiar `Code.gs` publica una nueva versión.
+## Problemas comunes
+| Problema | Solución |
+|---|---|
+| "Acción no válida" | Publica una nueva versión y revisa que `API` tenga esa URL |
+| El teléfono muestra algo anterior | Sube el `?v=` y prueba en incógnito |
+| Sin horarios | Revisa HORARIOS, BLOQUEOS y la duración total |
+| "PIN incorrecto" | Revisa la propiedad `PIN` |
+
+## Límites
+- Una sola agenda: no asigna especialistas ni descuenta sesiones de paquetes.
+- WhatsApp no envía solo; la cita queda confirmada al tocar el botón, así que envía el mensaje.
+- Quien conozca un teléfono puede ver primer nombre y puntos. La reserva no verifica la propiedad del número.
+- El correo tiene cuotas diarias. No se emiten facturas.
+- Publica un aviso de privacidad revisado antes de usarlo con clientes.
 
 ## Prompt para volver a generar el proyecto
+Crea código nuevo con estas especificaciones; no será idéntico, así que pruébalo. Para una copia exacta, duplica estos archivos y cambia los datos.
+
 ```text
-Actúa como desarrollador senior y diseñador UX/UI. Crea "spa management" para un spa, uñas y estética en [PAÍS], en español, pensado primero para celular, con HTML, CSS y JavaScript en GitHub, Google Sheets y Apps Script independiente. Entrega index.html, admin.html, style.css, tema.js, editor.js, app.js, Code.gs y README.md.
-Estilo muy limpio: fondo blanco, verde azulado #236b64, tenue #e6f2f0, tipografía Manrope, modo claro y oscuro con interruptor sin iconos. Diseño adaptable a celular, tablet y PC (dos columnas en pantallas anchas). Servicios con botón Agregar, selección múltiple, resumen de tiempo y precio, aviso de reserva personal (columna personal) y bloqueo del tiempo total con hora fin.
-Cliente: servicios como menú con duración y precio, paquetes, promociones, citas hasta un año según horarios y bloqueos editables en la hoja, sin empalmes (capacidad configurable), registro con consentimiento opcional de promos, mensaje de WhatsApp prellenado con servicio y detalles, puntos y copia de cuenta.
-Admin con PIN validado en servidor: tablero de citas, confirmación por WhatsApp, Google Calendar, recordatorio por correo manual y diario automático, cancelación, cobro (efectivo, transferencia, tarjeta), ticket por correo, WhatsApp o ninguno, canje, clientes, promos, bajas e ingresos mensuales con servicio más y menos vendido.
-Incluye en admin la pestaña "Mi negocio" para crear, editar y eliminar servicios, paquetes, promociones, horarios por día y días cerrados sin abrir la hoja, con validación en el servidor y aviso de cambios sin guardar.
-La cancelación envía mensaje por WhatsApp. El cliente puede reprogramar citas futuras validando teléfono y correo, sujeto a espacio; quedan "reprogramada" hasta que el negocio confirme con mensaje de actualización.
-Reglas: 1 punto por cada $10; 100 puntos = $100. Precios, disponibilidad y puntos se calculan en el servidor; usa LockService, evita duplicados y escapa datos.
+Actúa como desarrollador senior y diseñador UX/UI. Crea "spa management" para un spa, uñas y estética en [PAÍS], en español, adaptable a celular, tablet y PC, con HTML, CSS y JavaScript en GitHub, Google Sheets y Apps Script independiente (openById). Entrega index.html, admin.html, style.css, tema.js, editor.js, app.js, Code.gs y README.md.
+
+DISEÑO: muy limpio; fondo blanco, verde azulado #236b64, tenue #e6f2f0, tipografía Manrope; modo claro y oscuro con interruptor sin iconos. En PC, dos columnas con la agenda fija al lado.
+
+CLIENTE: promociones; servicios por categoría y paquetes como menú con botón "+ Agregar" (selección múltiple), duración, precio y aviso de reserva personal; agenda en 3 pasos (servicios, día y hora, datos) con total de tiempo y precio y botón fijo en celular; citas hasta un año según horarios y bloqueos, sin empalmes y con capacidad configurable; consentimiento opcional de promos; WhatsApp prellenado. Menú desplegable con ventanas emergentes: Cambiar mi cita (validando teléfono y correo, sujeto a espacio), Mis puntos, Pago por transferencia (copiar cuenta y titular) y Contactar por WhatsApp. El contacto también va al final de la página.
+
+ADMIN (PIN validado en servidor): opciones Citas, Clientes, Ingresos, Mi negocio y Cobrar sin cita. Citas con campo "Buscar citas por fecha" con explicación y botón para ver las próximas; confirmar por WhatsApp (mensaje distinto si fue reprogramada), Google Calendar, recordatorio por correo manual y diario, cobrar, y cancelar con confirmación y mensaje de WhatsApp. Cobro con efectivo, transferencia o tarjeta, ticket por correo, WhatsApp o ninguno y canje. Clientes, promos y bajas. Ingresos mensuales con servicio más y menos vendido. Mi negocio: editar servicios, paquetes, promos, horarios y días cerrados con validación y aviso de cambios sin guardar.
+
+DATOS: SERVICIOS(categoría, servicio, minutos, precio, personal); PAQUETES(paquete, incluye, minutos, precio, personal); PROMOS(título, detalle); HORARIOS(día, abre, cierra); BLOQUEOS(fecha, motivo); CLIENTES(id, nombre, teléfono, correo, puntos, visitas, promos); CITAS(id, fecha, hora, minutos, cliente, nombre, teléfono, correo, servicio, nota, estado, evento, recordado, hora fin); VENTAS(fecha, cliente, concepto, total, método de pago). Incluye setup y actualizar.
+
+REGLAS: 1 punto por cada $10; 100 puntos = $100. Precios, disponibilidad y puntos se calculan en el servidor; usa LockService, evita cobros duplicados, valida y escapa datos. Prueba la disponibilidad y di qué no se probó.
 ```
