@@ -17,7 +17,9 @@
  <label>WhatsApp, 10 dígitos<input name="telefono" type="tel" pattern="[0-9]{10}" autocomplete="tel-national" required></label>
  <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
  <label>Detalles (diseño, color, alergias)<input name="nota"></label>
- <p><small>Usamos tus datos para tu cita, tickets, recordatorios y puntos.</small></p>
+ <p class="aviso"><b data-r="nombre"></b>, con domicilio en <span data-r="domicilio"></span>, usa tu nombre, contacto, citas, compras y notas para atenderte, enviar recordatorios y tickets y administrar puntos. Las promociones son opcionales y puedes darte de baja respondiendo BAJA. <a href="privacidad.html" target="_blank">Lee el aviso de privacidad completo</a>.</p>
+ <label><input type="checkbox" name="aviso" required>Leí y acepto el aviso de privacidad</label>
+ <label><input type="checkbox" name="salud">Autorizo usar los datos de salud o alergias que escriba</label>
  <label><input type="checkbox" name="promos">Quiero recibir promociones</label>
  <button class="b">Reservar cita</button><div id="listo" role="status"></div>
 </form></section></div>
@@ -31,9 +33,10 @@
  <dialog id="pago"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><p id="copiado" role="status"></p><button type="button" class="b alt" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
 </div>
 <section><a class="b" data-contacto target="_blank" rel="noopener">Contactar por WhatsApp</a></section>
+<p><a href="privacidad.html">Aviso de privacidad</a></p>
 </main>
 <a class="b barra-fija" id="barra" href="#agenda" hidden></a>
-<script src="app.js?v=2"></script><script>
+<script src="app.js?v=2"></script><script src="privacidad.js?v=1"></script><script>
 const f=$('#f'),info={},sel=new Set();let hora='';
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 f.fecha.min=iso(new Date());f.fecha.max=iso(new Date(Date.now()+365*864e5));
@@ -65,6 +68,7 @@ $('#horas').onclick=e=>{if(e.target.tagName!=='BUTTON')return;hora=e.target.text
 f.onsubmit=async e=>{
  e.preventDefault();const d=datos(f),out=$('#listo'),b=e.submitter,servicios=[...sel];
  if(!servicios.length||!hora)return out.textContent=servicios.length?'Elige un horario.':'Agrega al menos un servicio.';
+ if(d.nota&&!d.salud)return out.textContent='Para guardar tus detalles, marca la autorización de datos de salud o borra la nota.';
  const {min,total}=resumen();b.disabled=true;out.textContent='Reservando…';
  try{await api('reservar',{...d,servicios,hora});
   const msg=`Hola ${NEGOCIO.nombre}, soy ${d.nombre}. Solicité una cita el ${d.fecha} a las ${hora}: ${servicios.join(', ')} (${duracion(min)}, $${total}).${d.nota?' Detalles: '+d.nota:''} ¿Me confirman?`;
