@@ -80,7 +80,7 @@ No cambies nombres de pestañas ni orden de columnas.
 
 | Referencia | index | admin |
 |---|---|---|
-| `style.css` | v=2 | v=3 |
+| `style.css` | v=5 | v=5 |
 | `tema.js` | v=1 | v=1 |
 | `app.js` | v=2 | v=2 |
 | `editor.js` | no se usa | v=1 |
@@ -109,7 +109,7 @@ Crea código nuevo con estas especificaciones; no será idéntico, así que pru�
 ```text
 Actúa como desarrollador senior y diseñador UX/UI. Crea "spa management" para un spa, uñas y estética en [PAÍS], en español, adaptable a celular, tablet y PC, con HTML, CSS y JavaScript en GitHub, Google Sheets y Apps Script independiente (openById). Entrega index.html, admin.html, style.css, tema.js, editor.js, app.js, Code.gs y README.md.
 
-DISEÑO: muy limpio; fondo blanco, verde azulado #236b64, tenue #e6f2f0, tipografía Manrope; modo claro y oscuro con interruptor sin iconos. En PC, dos columnas con la agenda fija al lado.
+DISEÑO: muy limpio; fondo blanco, verde azulado #236b64, tenue #e6f2f0, tipografía Manrope; modo claro y oscuro con interruptor sin iconos. En PC, dos columnas con la agenda fija al lado. Jerarquía ordenada: portada y títulos centrados, tarjetas de igual altura con precio y botón al pie, pasos numerados, textos legales justificados y pie de página con contacto.
 
 CLIENTE: promociones; servicios por categoría y paquetes como menú con botón "+ Agregar" (selección múltiple), duración, precio y aviso de reserva personal; agenda en 3 pasos (servicios, día y hora, datos) con total de tiempo y precio y botón fijo en celular; citas hasta un año según horarios y bloqueos, sin empalmes y con capacidad configurable; consentimiento opcional de promos; WhatsApp prellenado. Menú desplegable con ventanas emergentes: Cambiar mi cita (validando teléfono y correo, sujeto a espacio), Mis puntos, Pago por transferencia (copiar cuenta y titular) y Contactar por WhatsApp. El contacto también va al final de la página.
 
