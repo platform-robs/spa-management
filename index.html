@@ -1,18 +1,17 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reserva tu cita</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=2"><script src="tema.js?v=1"></script><style>.menu{position:relative}.menu summary{list-style:none;cursor:pointer;border:1px solid var(--linea);border-radius:99px;padding:6px 14px;font-weight:700}.menu summary::-webkit-details-marker{display:none}.menu>.card{position:absolute;right:0;z-index:10;width:240px;margin-top:8px;box-shadow:0 12px 30px #0003}</style></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reserva tu cita</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><script src="tema.js?v=1"></script><style>.menu{position:relative}.menu summary{list-style:none;cursor:pointer;border:1px solid var(--linea);border-radius:99px;padding:6px 14px;font-weight:700}.menu summary::-webkit-details-marker{display:none}.menu>.card{position:absolute;right:0;z-index:10;width:240px;margin-top:8px;box-shadow:0 12px 30px #0003}</style></head><body>
 <header><h1 data-negocio></h1><details class="menu" id="opciones"><summary>Menú ▾</summary><div class="card">
 <button class="b alt" data-abre="cambio">Cambiar mi cita</button><button class="b alt" data-abre="puntos">Mis puntos</button><button class="b alt" data-abre="pago">Pago por transferencia</button><a class="b alt" data-contacto target="_blank" rel="noopener">Contactar por WhatsApp</a></div></details></header>
 <main>
-<p class="intro">Elige tus servicios y aparta tu horario</p>
-<p><small>Toca “Agregar” en todos los que quieras. Sumamos el tiempo y el precio por ti.</small></p>
+<div class="portada"><p class="intro">Un momento para ti</p><p>Elige uno o varios servicios y aparta tu horario. Nosotros sumamos el tiempo y el precio.</p><a class="b" href="#servicios">Ver servicios</a></div>
 <div class="dos"><div>
  <section id="promos"></section>
- <section><h2>Servicios</h2><div id="menu">Cargando…</div></section>
- <section><h2>Paquetes</h2><div class="rejilla" id="paquetes"></div></section>
+ <section id="servicios"><div class="titulo"><h2>Servicios</h2><p>Toca los que quieras agregar a tu cita</p></div><div id="menu">Cargando…</div></section>
+ <section><div class="titulo"><h2>Paquetes</h2><p>Combinaciones para consentirte más</p></div><div class="rejilla" id="paquetes"></div></section>
 </div>
 <section id="agenda"><form class="card" id="f">
- <h2>Tu cita</h2><h3>1. Tus servicios</h3><div id="resumen"></div>
- <h3>2. Día y hora</h3><label>Fecha<input name="fecha" type="date" required></label><div class="horas" id="horas"></div>
- <h3>3. Tus datos</h3>
+ <h2>Tu cita</h2><h3 class="paso" data-n="1">Tus servicios</h3><div id="resumen"></div>
+ <h3 class="paso" data-n="2">Día y hora</h3><label>Fecha<input name="fecha" type="date" required></label><div class="horas" id="horas"></div>
+ <h3 class="paso" data-n="3">Tus datos</h3>
  <label>Nombre<input name="nombre" autocomplete="name" required></label>
  <label>WhatsApp, 10 dígitos<input name="telefono" type="tel" pattern="[0-9]{10}" autocomplete="tel-national" required></label>
  <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
@@ -32,8 +31,7 @@
  <dialog id="puntos"><h2>Mis puntos</h2><p>1 punto por cada $10. Con 100 puntos, $100 de descuento.</p><label>Tu WhatsApp<input id="tel" type="tel"></label><button class="b alt" id="ver">Ver mis puntos</button><p id="pts" role="status"></p><button type="button" class="b alt" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
  <dialog id="pago"><h2>Pago por transferencia</h2><button class="b alt" id="copiar">Copiar número de cuenta</button><p id="copiado" role="status"></p><button type="button" class="b alt" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
 </div>
-<section><a class="b" data-contacto target="_blank" rel="noopener">Contactar por WhatsApp</a></section>
-<p><a href="privacidad.html">Aviso de privacidad</a></p>
+<footer class="cierre"><p>¿Tienes alguna duda? Estamos para ayudarte.</p><a class="b" data-contacto target="_blank" rel="noopener">Contactar por WhatsApp</a><a href="privacidad.html">Aviso de privacidad</a></footer>
 </main>
 <a class="b barra-fija" id="barra" href="#agenda" hidden></a>
 <script src="app.js?v=2"></script><script src="privacidad.js?v=1"></script><script>
@@ -43,7 +41,7 @@ f.fecha.min=iso(new Date());f.fecha.max=iso(new Date(Date.now()+365*864e5));
 const duracion=m=>(m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':'');
 function tarjeta(n,min,precio,personal,extra=''){
  info[n]={min:+min,precio:+precio,personal:String(personal).toUpperCase()==='SI'};
- return `<button type="button" class="serv" aria-pressed="false" data-s="${esc(n)}"><span><b>${esc(n)}</b><small>${duracion(+min)}, $${+precio}${info[n].personal?', reserva personal':''}</small><small>${esc(extra)}</small></span><span class="mas">+ Agregar</span></button>`;
+ return `<button type="button" class="serv" aria-pressed="false" data-s="${esc(n)}"><span class="info"><b>${esc(n)}</b><small>${duracion(+min)}${info[n].personal?', reserva personal':''}</small><small>${esc(extra)}</small></span><span class="pie"><strong>$${+precio}</strong><span class="mas">+ Agregar</span></span></button>`;
 }
 function resumen(){
  const l=[...sel],min=l.reduce((s,n)=>s+info[n].min,0),total=l.reduce((s,n)=>s+info[n].precio,0),p=l.filter(n=>info[n].personal);
