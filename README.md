@@ -80,7 +80,7 @@ No cambies nombres de pestañas ni orden de columnas.
 
 | Referencia | index | admin |
 |---|---|---|
-| `style.css` | v=5 | v=5 |
+| `style.css` | v=6 | v=5 |
 | `tema.js` | v=1 | v=1 |
 | `app.js` | v=2 | v=2 |
 | `editor.js` | no se usa | v=1 |
