@@ -40,3 +40,46 @@ dialog::backdrop{background:#000a}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 [hidden]{display:none!important}
 .tabs{flex-wrap:wrap}.tabs .b{flex:1 1 110px;width:auto}
+
+/* ===== Orden visual y UX ===== */
+body{padding-left:20px;padding-right:20px;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:var(--fondo);padding:14px 0;margin-bottom:0}
+h1{font-size:20px;letter-spacing:-.01em}h2,h3{line-height:1.25;letter-spacing:-.01em}
+.portada{text-align:center;padding:44px 0 36px;max-width:620px;margin:auto}
+.portada .intro{margin:0 auto 12px;text-wrap:balance}
+.portada p{color:var(--gris);margin:0 auto 20px}
+.portada .b{display:inline-block;width:auto;padding:12px 32px}
+.titulo{text-align:center;margin-bottom:20px}
+.titulo h2{margin:0 0 4px;font-size:26px}.titulo p{margin:0;color:var(--gris);font-size:14px}
+#menu h3{display:flex;align-items:center;gap:14px;text-align:center;margin:28px 0 14px}
+#menu h3::before,#menu h3::after{content:"";flex:1;height:1px;background:var(--linea)}
+#menu h3:first-child{margin-top:0}
+section{margin-bottom:56px}
+.card{padding:22px;border-radius:20px}
+.rejilla{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;align-items:stretch}
+.serv{flex-direction:column;align-items:stretch;gap:16px;padding:18px;border-radius:18px;transition:border-color .15s,background .15s}
+.serv:hover{border-color:var(--acento)}
+.info{flex:1}.info b{font-size:16px;line-height:1.35;margin-bottom:4px}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--linea);padding-top:12px}
+.pie strong{font-size:19px}
+#promos{margin-bottom:36px}#promos:empty{display:none}
+#promos .aviso{text-align:center;padding:18px;border-radius:18px}
+#f>h2{text-align:center}
+.paso{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding-top:20px;border-top:1px solid var(--linea)}
+.paso::before{content:attr(data-n);display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--tenue);color:var(--acento);font-size:14px}
+label{margin-top:14px}
+label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.45}
+input[type=checkbox]{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acento)}
+#f .aviso,.legal p{text-align:justify;hyphens:auto}
+#f .aviso{margin-top:22px;font-size:13px;line-height:1.55;padding:14px}
+#f>.b{margin-top:22px;min-height:54px}
+#listo,#pts,#copiado,#cmsg{text-align:center}
+.linea{align-items:center;padding:10px 0}
+dialog{padding:26px 22px;border-radius:22px}
+dialog h2{text-align:center}dialog p{text-align:center}
+.cierre{text-align:center;border-top:1px solid var(--linea);padding-top:36px}
+.cierre p{color:var(--gris)}.cierre .b{max-width:340px;margin:0 auto 18px}
+#lista .card,#clientes .card{line-height:1.7}#ingresos .card{text-align:center}#ingresos .barra{margin:10px auto 0}
+.legal h2,.legal h2+p{text-align:center}.legal h3{margin-top:28px}
+@media(min-width:900px){#agenda{top:84px;max-height:calc(100vh - 100px);margin-bottom:0}.dos{gap:40px}}
+section,.titulo{scroll-margin-top:84px}
