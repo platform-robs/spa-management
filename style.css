@@ -83,3 +83,4 @@ dialog h2{text-align:center}dialog p{text-align:center}
 .legal h2,.legal h2+p{text-align:center}.legal h3{margin-top:28px}
 @media(min-width:900px){#agenda{top:84px;max-height:calc(100vh - 100px);margin-bottom:0}.dos{gap:40px}}
 section,.titulo{scroll-margin-top:84px}
+.horas:not(:has(button)){display:block;text-align:center}
